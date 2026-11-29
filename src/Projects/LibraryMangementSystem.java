@@ -149,7 +149,7 @@ public class LibraryManagementSystem {
     String searchTerm = scanner.nextLine();
     ArrayList<Book> results = new ArrayList<>();
     for (Book book : library) {
-      if (book.title.contains(searchTerm) || book.author.contains(searchTerm)) {
+      if (book.title.toLowerCase().contains(searchTerm) || book.author.toLowerCase().contains(searchTerm)) {
         results.add(book);
       }
     }
