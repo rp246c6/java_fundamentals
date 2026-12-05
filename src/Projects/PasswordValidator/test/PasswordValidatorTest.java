@@ -27,4 +27,18 @@ public class PasswordValidatorTest {
         assertEquals(true, validator.validatePassword("Password123@"));
     }
 
+     @Test 
+    public void testPasswordStrengthBasic() {
+        assertEquals(95,validator.calculateStrengthScore("Password123@"));
+    }
+
+    @Test 
+    public void testPasswordTooShort() {
+        assertEquals(false, validator.validatePassword("abc123"));
+    } 
+
+    @Test public void testWeakPasswordScore(){
+        assertEquals(40, validator.calculateStrengthScore("password"));
+    }
+
 }
