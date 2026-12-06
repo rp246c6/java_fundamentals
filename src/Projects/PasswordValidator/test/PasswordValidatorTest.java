@@ -41,4 +41,11 @@ public class PasswordValidatorTest {
         assertEquals(40, validator.calculateStrengthScore("password"));
     }
 
+    @Test 
+    public void testNullPasswordError(){
+        assertThrows(IllegalArgumentException.class, () -> { 
+        validator.validatePassword(null); 
+    }); 
+    }
+
 }
