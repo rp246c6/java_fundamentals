@@ -8,6 +8,11 @@ public class PasswordValidator {
   public boolean validatePassword(String password) {
     // Bug 1: Missing null check - will throw NullPointerException
 
+    if (password == null) { 
+     throw new IllegalArgumentException("password cannot be null"); 
+    } 
+
+
     if (password.length() < MINIMUM_LENGTH || password.length() > MAXIMUM_LENGTH) {
       return false;
     }
@@ -34,6 +39,11 @@ public class PasswordValidator {
 
   public int calculateStrengthScore(String password) {
     // Bug 2: Missing null check - will throw NullPointerException
+
+    if (password == null) { 
+     throw new IllegalArgumentException("password cannot be null"); 
+    } 
+
 
     if (password.isEmpty()) {
       return 0;
@@ -64,7 +74,7 @@ public class PasswordValidator {
     if (hasSpecialChar) score += 15;
 
     // Bug 3: Score calculation error - multiplying by wrong factor
-    score = score * 2;  // Should not double the score
+    //score = score * 2;  // Should not double the score
 
     return score;
   }
